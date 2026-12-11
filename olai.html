@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roshini &amp; Sushil — An Olai for You</title>
+<meta name="description" content="A palm-leaf invitation to the engagement of Roshini & Sushil — Thursday, 11 February 2027, Parameshwari Grand Palace, Krishnagiri.">
+<meta name="theme-color" content="#1E0F08">
+<meta property="og:title" content="Roshini & Sushil — An Olai for You">
+<meta property="og:description" content="Thursday, 11 February 2027 · 10:30 AM · Parameshwari Grand Palace, Krishnagiri">
+<meta property="og:image" content="https://susilkumaarj.github.io/roshini-sushil/assets/olai-cover.jpg">
+<link rel="preload" as="image" href="assets/olai-desk.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Marcellus&family=Noto+Serif+Tamil:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #2B1B0F;
+    --ink-soft: #5A3F25;
+    --brass: #B08A3E;
+    --brass-light: #E3C27E;
+    --turmeric: #E0A526;
+    --kumkum: #A3262A;
+    --thread: #B3242B;
+    --jasmine: #FFF8EC;
+    --desk-text: #EAD9BC;
+    --desk-muted: #B9A285;
+    --w: min(92vw, 440px);
+    --hole: 7.5%;
+    --script: "Pinyon Script", cursive;
+    --caps: "Marcellus", Georgia, serif;
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --tamil: "Noto Serif Tamil", "Latha", serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: #1E0F08; color: var(--desk-text);
+    font-family: var(--serif); font-size: 19px; line-height: 1.6;
+    font-variant-numeric: lining-nums;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  body::before { /* teak desk, fixed behind everything */
+    content: ""; position: fixed; inset: 0; z-index: -1;
+    background: url(assets/olai-desk.jpg) center / cover no-repeat, #1E0F08;
+  }
+  body.locked { overflow: hidden; height: 100svh; }
+  body.locked main, body.locked .fab:not(#sound-btn) { visibility: hidden; }
+  a { color: inherit; }
+  button { font: inherit; }
+  .tamil { font-family: var(--tamil); }
+
+  /* ================= THE PALM LEAF ================= */
+  .stack { position: relative; width: var(--w); margin: 0 auto; padding: 22px 0; display: grid; gap: 18px; }
+  .stack::before, .stack::after { /* the cord running through every leaf's holes */
+    content: ""; position: absolute; top: 0; bottom: 0; width: 3px; z-index: 0;
+    background: repeating-linear-gradient(180deg, #C9353B 0 4px, #8E1C22 4px 7px);
+    border-radius: 2px; box-shadow: 1px 1px 2px rgba(0,0,0,.5);
+  }
+  .stack::before { left: calc(var(--hole) + 6px - 1.5px); }
+  .stack::after { right: calc(var(--hole) + 6px - 1.5px); }
+  .leaf {
+    position: relative; z-index: 1; width: 100%;
+    padding: 24px 15% 22px; text-align: center; color: var(--ink);
+    border-radius: 40px / 48%;
+    background: url(assets/olai-leaf.jpg) center / cover;
+    box-shadow:
+      inset 0 0 0 1px rgba(110,72,25,.35),
+      inset 0 0 26px rgba(105,66,18,.42),
+      inset 0 -5px 10px rgba(90,55,12,.2),
+      0 14px 22px -10px rgba(0,0,0,.75);
+    opacity: 0; transform: translateX(-26px) rotate(-1.5deg);
+    transition: opacity .9s ease, transform 1s cubic-bezier(.2,.8,.2,1);
+  }
+  .leaf.alt { transform: translateX(26px) rotate(1.5deg); }
+  .leaf.in { opacity: 1; transform: none; }
+  .leaf::before, .leaf::after { /* string holes, cord showing through */
+    content: ""; position: absolute; top: 50%; width: 13px; height: 13px; margin-top: -6.5px; border-radius: 50%;
+    background: radial-gradient(circle, #B3242B 0 2.6px, #1a0e06 3.2px 4.8px, rgba(95,60,18,.75) 5.6px, transparent 6.6px);
+  }
+  .leaf::before { left: var(--hole); }
+  .leaf::after { right: var(--hole); }
+  .manjal { /* turmeric smudge on the corners, as on traditional invitations */
+    position: absolute; width: 58px; height: 34px; pointer-events: none; mix-blend-mode: multiply;
+    background: radial-gradient(ellipse at center, rgba(226,160,18,.8), rgba(226,160,18,.35) 45%, rgba(226,160,18,0) 70%);
+    filter: blur(1px);
+  }
+  .manjal.a { top: 2px; left: 9%; transform: rotate(-12deg); }
+  .manjal.b { bottom: 2px; right: 9%; transform: rotate(8deg); }
+
+  /* etched writing */
+  .ink-line { display: block; }
+  .etch { position: relative; display: inline-block; }
+  .etch .ink { display: inline-block; clip-path: inset(-20% 100% -20% -4%); }
+  .etch::after { /* the stylus tip glinting as it writes */
+    content: ""; position: absolute; top: 50%; left: 0; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%;
+    background: #FFF3C8; box-shadow: 0 0 8px 3px rgba(255,214,130,.85); opacity: 0; pointer-events: none;
+  }
+  .etched .etch .ink { animation: write var(--d, 1s) linear forwards; animation-delay: var(--delay, 0s); }
+  .etched .etch::after { animation: tip var(--d, 1s) linear forwards; animation-delay: var(--delay, 0s); }
+  @keyframes write { to { clip-path: inset(-20% -4% -20% -4%); } }
+  @keyframes tip { 0% { left: 0; opacity: 1; } 92% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+  .engraved { text-shadow: 0 1px 0 rgba(255,240,205,.55), 0 -1px 0 rgba(40,20,5,.18); }
+
+  .leaf .small { font-family: var(--caps); font-size: 11.5px; letter-spacing: .28em; color: var(--ink-soft); }
+  .leaf .ta { font-family: var(--tamil); color: var(--ink-soft); font-size: 14px; }
+  .leaf .names { font-family: var(--script); font-size: clamp(46px, 13vw, 60px); line-height: 1.15; color: var(--ink); }
+  .leaf .amp { font-family: var(--script); font-size: 30px; color: var(--kumkum); line-height: 1; }
+  .leaf .msg { font-style: italic; font-size: 18.5px; line-height: 1.6; }
+  .kumkum-dot { width: 9px; height: 9px; border-radius: 50%; margin: 0 auto 8px; background: radial-gradient(circle at 40% 35%, #D23A3F, #8E1C22 70%); box-shadow: 0 0 0 3px rgba(226,160,18,.55); }
+
+  .date-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 6px 0 2px; }
+  .date-row .side { font-family: var(--caps); font-size: 12px; letter-spacing: .18em; color: var(--ink-soft); min-width: 78px; }
+  .date-row .day { font-family: var(--serif); font-weight: 600; font-size: 58px; line-height: 1; color: var(--ink); }
+  .cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .cd b { display: block; font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 8vw, 36px); line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
+  .cd > div > span { font-family: var(--caps); font-size: 9.5px; letter-spacing: .16em; color: var(--ink-soft); }
+  .prog { display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: center; text-align: left; }
+  .prog time { font-family: var(--caps); font-size: 12.5px; color: var(--kumkum); }
+  .prog strong { display: block; font-weight: 600; font-size: 19px; line-height: 1.25; }
+  .prog .ta { font-size: 12.5px; }
+  .leaf.slim { padding-top: 14px; padding-bottom: 14px; min-height: 76px; display: grid; align-content: center; }
+  .leaf.slim .names { font-size: clamp(42px, 12vw, 54px); line-height: 1.05; }
+  .leaf .names .amp { font-family: var(--serif); font-style: italic; font-size: .55em; color: var(--kumkum); vertical-align: .2em; margin-right: 4px; }
+  .leaf.slim .msg { font-size: 17px; line-height: 1.55; }
+  .tassel:focus { outline: none; }
+  .amp-s { font-family: var(--serif); font-style: italic; font-size: .7em; }
+
+  /* ================= DESK LAYOUT ================= */
+  main { position: relative; }
+  section { padding: 56px 16px; text-align: center; }
+  .desk-head { margin-bottom: 6px; }
+  .desk-head .eyebrow { font-family: var(--caps); font-size: 11px; letter-spacing: .32em; text-transform: uppercase; color: var(--brass-light); }
+  .desk-head h2 { font-family: var(--script); font-weight: 400; font-size: clamp(40px, 11vw, 52px); line-height: 1.2; color: var(--jasmine); text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+  .desk-head .ta-sub { font-family: var(--tamil); font-size: 14px; color: var(--desk-muted); }
+  .fade-up { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s ease; }
+  .fade-up.in { opacity: 1; transform: none; }
+
+  .opening { padding-top: max(56px, 9svh); }
+  .opening .ta-big { font-family: var(--tamil); color: var(--brass-light); font-size: 17px; }
+  .opening .lead { font-style: italic; color: var(--desk-text); font-size: 18px; margin-top: 4px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    font-family: var(--caps); font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase;
+    padding: 13px 24px; border-radius: 40px; cursor: pointer; text-decoration: none;
+    color: #2B1B0F; border: 1px solid #8A6A2A;
+    background: linear-gradient(180deg, #F0D58E, #C9A04A 55%, #A8822F);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 8px 18px -8px rgba(0,0,0,.8);
+    transition: filter .2s ease, transform .2s ease;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:active { transform: scale(.97); }
+  .btn:focus-visible { outline: 2px solid var(--jasmine); outline-offset: 3px; }
+  .btn svg { width: 16px; height: 16px; flex: none; }
+  .cal { position: relative; display: inline-block; margin-top: 18px; }
+  .cal-menu {
+    position: absolute; left: 50%; top: calc(100% + 10px); transform: translateX(-50%); z-index: 20; width: 250px;
+    background: #FFFBF1; color: var(--ink); border-radius: 12px; overflow: hidden; text-align: left;
+    box-shadow: 0 20px 50px rgba(0,0,0,.6); border: 1px solid var(--brass);
+  }
+  .cal-menu[hidden] { display: none; }
+  .cal-menu a, .cal-menu button { display: block; width: 100%; padding: 13px 18px; font-family: var(--serif); font-size: 18px; text-decoration: none; color: var(--ink); background: none; border: none; border-bottom: 1px solid #EEDFC2; text-align: left; cursor: pointer; }
+  .cal-menu a:hover, .cal-menu button:hover, .cal-menu a:focus-visible, .cal-menu button:focus-visible { background: #F5EAD3; outline: none; }
+
+  .frame {
+    width: min(300px, 80vw); margin: 18px auto 0; padding: 12px; transform: rotate(-2deg);
+    background: url(assets/olai-cover.jpg) center / cover; border-radius: 6px;
+    box-shadow: 0 22px 36px -14px rgba(0,0,0,.85), inset 0 0 0 1px rgba(0,0,0,.4);
+  }
+  .frame img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.3); filter: sepia(.12); }
+  .frame-cap { font-style: italic; color: var(--desk-text); margin-top: 22px; font-size: 19px; }
+
+  .map-frame { width: var(--w); margin: 14px auto 0; padding: 8px; border-radius: 10px; background: url(assets/olai-cover.jpg) center / cover; box-shadow: 0 18px 30px -12px rgba(0,0,0,.85); }
+  .map-frame iframe { display: block; width: 100%; height: 240px; border: 0; border-radius: 5px; background: #EFE3CB; }
+  .btn-row { margin-top: 18px; }
+
+  /* RSVP card */
+  form { width: var(--w); margin: 14px auto 0; text-align: left; display: grid; gap: 16px; padding: 26px 22px; border-radius: 18px; color: var(--ink);
+    background: url(assets/olai-leaf.jpg) center / cover; box-shadow: inset 0 0 26px rgba(105,66,18,.42), 0 14px 22px -10px rgba(0,0,0,.75); }
+  label, legend { font-family: var(--caps); font-size: 11px; letter-spacing: .18em; color: var(--ink-soft); display: grid; gap: 7px; }
+  input, select, textarea { font: inherit; font-family: var(--serif); font-size: 18px; color: var(--ink); background: rgba(255,251,241,.85); border: 1px solid #B89A62; border-radius: 9px; padding: 11px 13px; width: 100%; letter-spacing: normal; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--kumkum); }
+  fieldset { border: none; }
+  legend { margin-bottom: 7px; }
+  .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .choice input { position: absolute; opacity: 0; pointer-events: none; }
+  .choice label { display: block; text-align: center; padding: 12px 4px; border: 1px solid #B89A62; border-radius: 9px; cursor: pointer; background: rgba(255,251,241,.6); color: var(--ink); }
+  .choice input:checked + label { background: var(--kumkum); color: var(--jasmine); border-color: var(--kumkum); }
+  .choice input:focus-visible + label { outline: 2px solid var(--brass); }
+  form .btn { width: 100%; }
+  .form-msg { font-style: italic; text-align: center; min-height: 1.3em; color: var(--ink-soft); }
+
+  .closing { padding-bottom: 90px; }
+  .closing .big { font-family: var(--script); font-size: clamp(40px, 11vw, 52px); line-height: 1.3; color: var(--jasmine); text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+  .closing .ta-line { font-family: var(--tamil); color: var(--brass-light); margin-top: 10px; font-size: 16px; }
+  .closing .sig { font-family: var(--script); font-size: 34px; color: var(--brass-light); margin-top: 22px; }
+  .closing .fam { font-style: italic; color: var(--desk-muted); font-size: 17px; }
+  .closing .credit { font-size: 13px; color: var(--desk-muted); opacity: .65; margin-top: 36px; }
+  .mini-bundle { width: 200px; height: 58px; margin: 34px auto 0; position: relative; }
+
+  /* ================= INTRO: tied bundle ================= */
+  #intro {
+    position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px 16px;
+    background: url(assets/olai-desk.jpg) center / cover, #1E0F08;
+    transition: opacity 1s ease, visibility 0s linear 1s;
+  }
+  #intro.gone { opacity: 0; visibility: hidden; }
+  .intro-inner { display: grid; justify-items: center; text-align: center; gap: 0; width: 100%; }
+  .intro-ta { font-family: var(--tamil); color: var(--brass-light); font-size: 18px; text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+  .intro-en { font-family: var(--caps); font-size: 11px; letter-spacing: .34em; color: var(--desk-muted); margin-top: 4px; }
+  .intro-for { font-family: var(--script); font-size: 30px; color: var(--jasmine); margin: 8px 0 34px; text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+  .intro-top { transition: opacity .6s ease; }
+  #intro.open .intro-top, #intro.open .hint { opacity: 0; }
+
+  .bundle { position: relative; width: var(--w); aspect-ratio: 3.3 / 1; }
+  .fan {
+    position: absolute; inset: 0; border-radius: 40px / 48%;
+    background: url(assets/olai-leaf.jpg) center / cover;
+    box-shadow: inset 0 0 0 1px rgba(110,72,25,.35), inset 0 0 22px rgba(105,66,18,.45), 0 6px 14px -6px rgba(0,0,0,.7);
+    transform-origin: calc(var(--hole) + 6px) 50%;
+    transition: transform 1.3s cubic-bezier(.2,.85,.25,1);
+    transition-delay: calc(var(--i) * 70ms + 1.1s);
+    display: grid; place-content: center; color: var(--ink); text-align: center;
+  }
+  .fan::before, .fan::after { content: ""; position: absolute; top: 50%; width: 13px; height: 13px; margin-top: -6.5px; border-radius: 50%; background: radial-gradient(circle, #1a0e06 0 4.4px, rgba(95,60,18,.75) 5.4px, transparent 6.6px); }
+  .fan::before { left: var(--hole); }
+  .fan::after { right: var(--hole); }
+  #intro.open .fan { transform: rotate(calc(var(--i) * -6.5deg)); }
+  .fan.top .names { font-family: var(--script); font-size: clamp(30px, 8.5vw, 40px); line-height: 1.1; }
+  .fan.top .ta { font-family: var(--tamil); font-size: 12px; color: var(--ink-soft); }
+  .fan.top > * { opacity: 0; transition: opacity 1s ease 1.6s; }
+  #intro.open .fan.top > * { opacity: 1; }
+
+  .cover {
+    position: absolute; inset: 0; z-index: 5; border-radius: 40px / 48%;
+    background: url(assets/olai-cover.jpg) center / cover;
+    box-shadow:
+      inset 0 0 0 1px rgba(0,0,0,.4), inset 0 2px 0 rgba(255,220,180,.15),
+      0 3px 0 #D9BC84, 0 5px 0 #A9844C, 0 7px 0 #DCC08A, 0 9px 0 #A07C45, 0 11px 0 #D2B47C, 0 13px 0 #9A7640, 0 15px 0 #CDAE76,
+      0 21px 0 #4A1F14, 0 22px 0 #2E120B,
+      0 34px 40px -6px rgba(0,0,0,.75);
+    transition: transform 1.1s cubic-bezier(.55,0,.3,1) .45s, opacity .6s ease 1.2s, box-shadow .4s ease .45s;
+  }
+  #intro.open .cover { transform: translateY(-150%) rotate(-7deg); opacity: 0; box-shadow: 0 34px 40px -6px rgba(0,0,0,0); }
+  .under { /* thickness under the stack when closed */
+    position: absolute; inset: 0; border-radius: 40px / 48%; z-index: 0;
+    box-shadow: 0 21px 0 #4A1F14, 0 22px 0 #2E120B, 0 34px 40px -6px rgba(0,0,0,.75);
+    transition: opacity .5s ease .6s;
+  }
+  #intro.open .under { opacity: 0; }
+
+  .cord { position: absolute; z-index: 6; border-radius: 3px; box-shadow: 1px 2px 3px rgba(0,0,0,.55); transition: transform .55s cubic-bezier(.6,0,.4,1), opacity .5s ease .1s; }
+  .cord.v { width: 4px; top: -14px; bottom: -30px; background: repeating-linear-gradient(160deg, #D13A40 0 3px, #8E1C22 3px 6px); transform-origin: 50% 0; }
+  .cord.v.l { left: calc(var(--hole) + 4.5px); }
+  .cord.v.r { right: calc(var(--hole) + 4.5px); }
+  .cord.h { height: 4px; left: -10px; right: -10px; top: calc(50% - 2px); background: repeating-linear-gradient(70deg, #D13A40 0 3px, #8E1C22 3px 6px); transform-origin: 50% 50%; }
+  #intro.open .cord.v { transform: scaleY(0); opacity: 0; }
+  #intro.open .cord.h { transform: scaleX(0); opacity: 0; }
+  .knot { position: absolute; z-index: 7; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #E0545A, #8E1C22 70%); box-shadow: 0 2px 4px rgba(0,0,0,.6); transition: opacity .3s ease; }
+  #intro.open .knot { opacity: 0; }
+
+  .tassel {
+    position: absolute; z-index: 8; left: 50%; top: 50%; width: 64px; margin-left: -32px; height: 150px;
+    display: grid; justify-items: center; cursor: grab; touch-action: none; border: none; background: none;
+    transform: translateY(var(--pull, 0px)); transition: transform .35s cubic-bezier(.3,1.4,.5,1);
+  }
+  .tassel.dragging { transition: none; cursor: grabbing; }
+  .tassel .strands { width: 10px; height: 92px; background:
+      linear-gradient(90deg, transparent 0 1px, #C9353B 1px 4px, transparent 4px 6px, #A82228 6px 9px, transparent 9px); border-radius: 2px; }
+  .tassel .coin { width: 46px; height: 46px; margin-top: -4px; border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 30%, #FCE7A6, #D9AE4C 45%, #9C7424 100%);
+    box-shadow: inset 0 0 0 3px rgba(120,85,20,.55), inset 0 0 0 5px rgba(255,236,170,.6), 0 6px 12px rgba(0,0,0,.6);
+    font-family: var(--tamil); font-weight: 600; font-size: 13px; color: #6B4A12; }
+  .tassel:focus-visible .coin { outline: 2px solid var(--jasmine); outline-offset: 3px; }
+  #intro.open .tassel { transition: transform 1.2s cubic-bezier(.5,0,.9,.5), opacity .8s ease .3s; transform: translateY(110vh) rotate(25deg); opacity: 0; }
+  .tassel { animation: sway 3s ease-in-out infinite; transform-origin: 50% 0; }
+  @keyframes sway { 0%,100% { rotate: -3deg; } 50% { rotate: 3deg; } }
+
+  .hint { margin-top: 128px; transition: opacity .5s ease; }
+  .hint .en { font-family: var(--script); font-size: 30px; color: var(--jasmine); text-shadow: 0 2px 8px rgba(0,0,0,.8); line-height: 1.2; }
+  .hint .ta { font-family: var(--tamil); font-size: 13.5px; color: var(--desk-muted); }
+  .loader { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; background: #140904; color: var(--desk-muted);
+    font-family: var(--caps); font-size: 11px; letter-spacing: .34em; transition: opacity .7s ease, visibility 0s linear .7s; }
+  .loader.done { opacity: 0; visibility: hidden; }
+  .flame { width: 14px; height: 22px; margin: 0 auto 18px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: radial-gradient(ellipse at 50% 70%, #FFF3C4, #F5B942 45%, #D2691E 80%); box-shadow: 0 0 24px 6px rgba(245,185,66,.45); animation: flicker 1.2s ease-in-out infinite alternate; }
+  @keyframes flicker { from { transform: scale(1) rotate(-2deg); } to { transform: scale(1.08, 1.15) rotate(2deg); } }
+
+  /* floating buttons */
+  .fab { position: fixed; z-index: 120; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+    background: rgba(30,15,8,.8); color: var(--brass-light); border: 1px solid rgba(227,194,126,.6);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 6px 16px rgba(0,0,0,.45); transition: opacity .3s ease, transform .3s ease; }
+  .fab svg { width: 19px; height: 19px; }
+  #sound-btn { top: max(14px, env(safe-area-inset-top)); right: 14px; }
+  #top-btn { bottom: max(18px, env(safe-area-inset-bottom)); right: 14px; opacity: 0; pointer-events: none; transform: translateY(10px); }
+  #top-btn.show { opacity: 1; pointer-events: auto; transform: none; }
+
+  .petal { position: fixed; top: -30px; z-index: 90; pointer-events: none; animation: fall linear forwards; }
+  .petal.mari { width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle, #F7C54F 30%, #E8862B 70%); }
+  .petal.jas { width: 8px; height: 8px; border-radius: 50%; background: #FFFDF5; box-shadow: 0 0 4px rgba(255,255,255,.7); }
+  @keyframes fall { to { transform: translate(var(--drift), 112vh) rotate(var(--spin)); opacity: .3; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+    .leaf, .fade-up { opacity: 1 !important; transform: none !important; }
+    .etch .ink { clip-path: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body class="locked">
+
+<!-- ================= INTRO ================= -->
+<div id="intro" role="dialog" aria-label="A palm-leaf invitation — pull the thread to open">
+  <div class="intro-inner">
+    <div class="intro-top">
+      <p class="intro-ta">உங்களுக்கு ஒரு ஓலை</p>
+      <p class="intro-en">AN OLAI FOR YOU</p>
+      <p class="intro-for">from <span data-f="partner1"></span> <span class="amp-s">&amp;</span> <span data-f="partner2"></span></p>
+    </div>
+    <div class="bundle" id="bundle">
+      <div class="under"></div>
+      <div class="fan" style="--i:5"></div>
+      <div class="fan" style="--i:4"></div>
+      <div class="fan" style="--i:3"></div>
+      <div class="fan" style="--i:2"></div>
+      <div class="fan" style="--i:1"></div>
+      <div class="fan top" style="--i:0">
+        <p class="ta" data-f="invocation"></p>
+        <p class="names"><span data-f="partner1"></span> <span class="amp-s">&amp;</span> <span data-f="partner2"></span></p>
+      </div>
+      <div class="cover"></div>
+      <div class="cord v l"></div>
+      <div class="cord v r"></div>
+      <div class="cord h"></div>
+      <div class="knot"></div>
+      <button class="tassel" id="tassel" aria-label="Pull the thread to open the invitation">
+        <span class="strands"></span>
+        <span class="coin">ஓம்</span>
+      </button>
+    </div>
+    <div class="hint">
+      <p class="en">Pull the thread to open</p>
+      <p class="ta">நூலை இழுத்துத் திறக்கவும்</p>
+    </div>
+  </div>
+  <div class="loader" id="loader"><div><div class="flame"></div>UNTYING YOUR OLAI</div></div>
+</div>
+
+<button class="fab" id="sound-btn" aria-label="Mute sound" aria-pressed="true"></button>
+<a class="fab" id="top-btn" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></a>
+
+<main>
+  <!-- Opening leaf -->
+  <section class="opening" id="top">
+    <div class="desk-head fade-up">
+      <p class="ta-big">நிச்சயதார்த்த அழைப்பிதழ்</p>
+      <p class="lead">With the blessings of our families</p>
+    </div>
+    <div class="stack">
+      <div class="leaf slim">
+        <div class="kumkum-dot"></div>
+        <p class="ta"><span class="etch" data-f="invocation"></span></p>
+      </div>
+      <div class="leaf alt slim">
+        <p class="names engraved"><span class="etch" data-f="partner1"></span></p>
+      </div>
+      <div class="leaf slim">
+        <p class="names engraved"><span class="amp etch">&amp;</span> <span class="etch" data-f="partner2"></span></p>
+      </div>
+      <div class="leaf alt slim">
+        <p class="ta" style="font-size:15px;color:var(--ink)"><span class="etch" data-f="namesTamil"></span></p>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="leaf slim">
+        <p class="msg engraved"><span class="etch">With the blessings of the Almighty</span><br><span class="etch">and the love of our elders,</span></p>
+      </div>
+      <div class="leaf alt slim">
+        <p class="msg engraved"><span class="etch">we joyfully invite you &amp; your family</span><br><span class="etch">to our engagement ceremony.</span></p>
+      </div>
+      <div class="leaf slim">
+        <p class="ta"><span class="etch">தங்கள் வருகையை அன்புடன் எதிர்பார்க்கிறோம்</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Date -->
+  <section id="date" style="padding-top:20px">
+    <div class="desk-head fade-up">
+      <p class="eyebrow">The auspicious day</p>
+      <h2>Save the Date</h2>
+    </div>
+    <div class="stack">
+      <div class="leaf">
+        <p class="small"><span class="etch">NICHAYATHARTHAM</span></p>
+        <div class="date-row engraved">
+          <span class="side"><span class="etch" data-f="weekday"></span></span>
+          <span class="day"><span class="etch" data-f="dayNum"></span></span>
+          <span class="side"><span class="etch" data-f="monYear"></span></span>
+        </div>
+        <p class="small"><span class="etch" data-f="timeText"></span></p>
+      </div>
+    </div>
+    <div class="cal fade-up">
+      <button class="btn" id="cal-btn" aria-expanded="false" aria-controls="cal-menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        Add to calendar
+      </button>
+      <div class="cal-menu" id="cal-menu" hidden>
+        <a id="cal-google" target="_blank" rel="noopener">Google Calendar</a>
+        <a id="cal-outlook" target="_blank" rel="noopener">Outlook / Office 365</a>
+        <a id="cal-yahoo" target="_blank" rel="noopener">Yahoo Calendar</a>
+        <button type="button" id="cal-ics">Apple Calendar / Other (.ics)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portrait -->
+  <section id="us">
+    <div class="desk-head fade-up">
+      <p class="eyebrow">Two hearts, one journey</p>
+      <h2>Our Forever Begins</h2>
+      <p class="ta-sub" data-f="namesTamil"></p>
+    </div>
+    <div class="frame fade-up"><img src="assets/couple.jpg" alt="Illustrated portrait of Roshini and Sushil" loading="lazy"></div>
+    <p class="frame-cap fade-up">Two families, one celebration.</p>
+  </section>
+
+  <!-- Countdown -->
+  <section id="countdown">
+    <div class="desk-head fade-up">
+      <p class="eyebrow">Every moment brings us closer</p>
+      <h2>Counting Down</h2>
+    </div>
+    <div class="stack">
+      <div class="leaf alt">
+        <div class="cd engraved" id="cd">
+          <div><b class="etch"><span id="cd-d">0</span></b><span>DAYS</span></div>
+          <div><b class="etch"><span id="cd-h">00</span></b><span>HOURS</span></div>
+          <div><b class="etch"><span id="cd-m">00</span></b><span>MINS</span></div>
+          <div><b class="etch"><span id="cd-s">00</span></b><span>SECS</span></div>
+        </div>
+        <p class="msg" id="cd-done" hidden>The auspicious day is here — thank you for your blessings!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Program -->
+  <section id="program" style="padding-top:20px">
+    <div class="desk-head fade-up">
+      <p class="eyebrow" data-f="fullDateCaps"></p>
+      <h2>The Ceremony</h2>
+    </div>
+    <div class="stack" id="program-stack"></div>
+  </section>
+
+  <!-- Venue -->
+  <section id="venue">
+    <div class="desk-head fade-up">
+      <p class="eyebrow">Where to find us</p>
+      <h2>The Venue</h2>
+    </div>
+    <div class="stack">
+      <div class="leaf">
+        <p class="small" style="font-size:13px;letter-spacing:.14em;color:var(--ink)"><span class="etch" data-f="venueNameCaps"></span></p>
+        <p class="msg engraved" id="addr" style="font-style:normal;font-size:15.5px;line-height:1.45;margin-top:4px"></p>
+      </div>
+    </div>
+    <div class="map-frame fade-up"><iframe id="map-frame" title="Map to the venue" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <div class="btn-row fade-up">
+      <a class="btn" id="map-btn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Open in Maps
+      </a>
+    </div>
+  </section>
+
+  <!-- Dress code -->
+  <section id="dress" style="padding-top:20px">
+    <div class="desk-head fade-up">
+      <p class="eyebrow">Come dressed in tradition</p>
+      <h2>Dress Code</h2>
+    </div>
+    <div class="stack">
+      <div class="leaf alt slim"><p class="small"><span class="etch">WOMEN</span></p><p class="msg engraved" style="font-style:normal"><span class="etch" data-f="dressWomen"></span></p></div>
+      <div class="leaf slim"><p class="small"><span class="etch">MEN</span></p><p class="msg engraved" style="font-style:normal"><span class="etch" data-f="dressMen"></span></p></div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section id="rsvp">
+    <div class="desk-head fade-up">
+      <p class="eyebrow">Kindly respond</p>
+      <h2>RSVP</h2>
+      <p class="ta-sub">Please let us know by <span data-f="rsvpBy"></span></p>
+    </div>
+    <form id="rsvp-form" class="fade-up" novalidate>
+      <label>YOUR NAME <input type="text" name="name" required autocomplete="name" placeholder="Your full name"></label>
+      <fieldset>
+        <legend>WILL YOU JOIN US?</legend>
+        <div class="choice">
+          <input type="radio" id="yes" name="attending" value="yes" checked><label for="yes">JOYFULLY ACCEPT</label>
+          <input type="radio" id="no" name="attending" value="no"><label for="no">REGRETFULLY DECLINE</label>
+        </div>
+      </fieldset>
+      <label id="guests-wrap">NUMBER OF GUESTS
+        <select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+      </label>
+      <label>YOUR WISHES <textarea name="message" rows="3" placeholder="Write your blessings for the couple…"></textarea></label>
+      <button class="btn" type="submit">Send RSVP on WhatsApp</button>
+      <p class="form-msg" id="form-msg" role="status"></p>
+    </form>
+  </section>
+
+  <!-- Closing -->
+  <section class="closing">
+    <div class="fade-up">
+      <p class="big">We can't wait to celebrate with you!</p>
+      <p class="ta-line">உங்கள் வருகையே எங்கள் மகிழ்ச்சி</p>
+      <p class="sig"><span data-f="partner1"></span> <span class="amp-s">&amp;</span> <span data-f="partner2"></span></p>
+      <p class="fam">with love from both our families</p>
+      <p class="credit" data-f="musicCredit"></p>
+    </div>
+  </section>
+</main>
+
+<script src="invite-config.js?v=5"></script>
+<script>
+(function () {
+  const $ = s => document.querySelector(s);
+  const start = new Date(INVITE.start), end = new Date(INVITE.end), tz = INVITE.timezone;
+  const f = o => new Intl.DateTimeFormat("en-IN", { timeZone: tz, ...o }).format(start);
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const timeText = new Intl.DateTimeFormat("en-IN", { timeZone: tz, hour: "numeric", minute: "2-digit", hour12: true }).format(start).toUpperCase();
+
+  // ---------- Fill content ----------
+  const F = {
+    ...INVITE,
+    weekday: f({ weekday: "long" }).toUpperCase(),
+    dayNum: f({ day: "numeric" }),
+    monYear: (f({ month: "short" }) + " " + f({ year: "numeric" })).toUpperCase(),
+    fullDateCaps: f({ weekday: "long", day: "numeric", month: "long", year: "numeric" }),
+    timeText: timeText + " ONWARDS",
+    venueNameCaps: INVITE.venueName.toUpperCase(),
+  };
+  document.querySelectorAll("[data-f]").forEach(el => {
+    const v = F[el.dataset.f];
+    if (v === undefined || v === "") el.hidden = true; else el.textContent = v;
+  });
+  const addr = $("#addr");
+  INVITE.venueAddress.forEach(l => { const s = document.createElement("span"); s.className = "etch"; s.textContent = l; addr.appendChild(s); addr.appendChild(document.createElement("br")); });
+
+  // Program: one slim leaf per event
+  const ps = $("#program-stack");
+  INVITE.schedule.forEach((s, i) => {
+    const leaf = document.createElement("div");
+    leaf.className = "leaf slim" + (i % 2 ? " alt" : "");
+    leaf.innerHTML = "<div class='prog engraved'><time><span class='etch'></span></time><div><strong><span class='etch'></span></strong><span class='ta'><span class='etch'></span></span></div></div>";
+    const e = leaf.querySelectorAll(".etch");
+    e[0].textContent = s.time; e[1].textContent = s.title; e[2].textContent = s.ta || s.note || "";
+    ps.appendChild(leaf);
+  });
+  if (!INVITE.schedule.length) $("#program").hidden = true;
+  if (!INVITE.dressWomen && !INVITE.dressMen) $("#dress").hidden = true;
+  if (!INVITE.rsvpWhatsApp) $("#rsvp").hidden = true;
+
+  // Turmeric on every leaf; wrap writing for the stylus effect
+  document.querySelectorAll(".leaf").forEach(leaf => {
+    ["a", "b"].forEach(k => { const m = document.createElement("span"); m.className = "manjal " + k; leaf.prepend(m); });
+  });
+  document.querySelectorAll(".etch").forEach(el => {
+    if (el.querySelector(".ink")) return;
+    const ink = document.createElement("span"); ink.className = "ink";
+    while (el.firstChild) ink.appendChild(el.firstChild);
+    el.appendChild(ink);
+  });
+  function etchLeaf(leaf) {
+    let t = 0;
+    leaf.querySelectorAll(".etch").forEach(el => {
+      if (el.closest("[hidden]")) return;
+      const len = (el.textContent || "").trim().length;
+      const d = Math.min(1.5, Math.max(0.35, len * 0.045));
+      el.style.setProperty("--d", d + "s");
+      el.style.setProperty("--delay", t + "s");
+      t += d * 0.85;
+    });
+    leaf.classList.add("etched");
+  }
+
+  // ---------- Venue ----------
+  $("#map-frame").src = "https://maps.google.com/maps?q=" + encodeURIComponent(INVITE.mapsEmbedQuery) + "&z=15&output=embed";
+  $("#map-btn").href = INVITE.mapsLink || ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(INVITE.mapsEmbedQuery));
+
+  // ---------- Calendar ----------
+  const stamp = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const title = `Engagement of ${INVITE.partner1} & ${INVITE.partner2}`;
+  const where = `${INVITE.venueName}, ${INVITE.venueAddress.join(" ")}`;
+  const details = `With the blessings of our families, we invite you to celebrate with us. ${location.href.split("#")[0]}`;
+  const enc = encodeURIComponent;
+  $("#cal-google").href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${enc(title)}&dates=${stamp(start)}/${stamp(end)}&location=${enc(where)}&details=${enc(details)}`;
+  $("#cal-outlook").href = `https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject=${enc(title)}&startdt=${enc(start.toISOString())}&enddt=${enc(end.toISOString())}&location=${enc(where)}&body=${enc(details)}`;
+  $("#cal-yahoo").href = `https://calendar.yahoo.com/?v=60&title=${enc(title)}&st=${stamp(start)}&et=${stamp(end)}&in_loc=${enc(where)}&desc=${enc(details)}`;
+  $("#cal-ics").addEventListener("click", () => {
+    const esc = s => s.replace(/[,;\\]/g, m => "\\" + m);
+    const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Engagement Invite//EN","BEGIN:VEVENT",
+      "UID:" + stamp(start) + "-roshini-sushil@invite","DTSTAMP:" + stamp(new Date()),
+      "DTSTART:" + stamp(start),"DTEND:" + stamp(end),"SUMMARY:" + esc(title),"LOCATION:" + esc(where),
+      "DESCRIPTION:" + esc(details),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    a.download = "roshini-sushil-engagement.ics"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  });
+  const calBtn = $("#cal-btn"), calMenu = $("#cal-menu");
+  calBtn.addEventListener("click", e => { e.stopPropagation(); calMenu.hidden = !calMenu.hidden; calBtn.setAttribute("aria-expanded", String(!calMenu.hidden)); });
+  document.addEventListener("click", e => { if (!calMenu.hidden && !calMenu.contains(e.target)) { calMenu.hidden = true; calBtn.setAttribute("aria-expanded", "false"); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !calMenu.hidden) { calMenu.hidden = true; calBtn.setAttribute("aria-expanded", "false"); calBtn.focus(); } });
+
+  // ---------- Countdown ----------
+  const pad = n => String(n).padStart(2, "0");
+  (function tick() {
+    const diff = start - Date.now();
+    if (diff <= 0) { $("#cd").hidden = true; $("#cd-done").hidden = false; return; }
+    const s = Math.floor(diff / 1000);
+    $("#cd-d").textContent = Math.floor(s / 86400);
+    $("#cd-h").textContent = pad(Math.floor(s / 3600) % 24);
+    $("#cd-m").textContent = pad(Math.floor(s / 60) % 60);
+    $("#cd-s").textContent = pad(s % 60);
+    setTimeout(tick, 1000);
+  })();
+
+  // ---------- Reveal on scroll ----------
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; el.classList.add("in"); io.unobserve(el);
+    if (el.classList.contains("leaf")) setTimeout(() => etchLeaf(el), reduced ? 0 : 350);
+  }), { threshold: 0.2 });
+  function observeAll() { document.querySelectorAll("main .leaf, main .fade-up").forEach(el => io.observe(el)); }
+  const topBtn = $("#top-btn");
+  addEventListener("scroll", () => topBtn.classList.toggle("show", scrollY > innerHeight * 0.9), { passive: true });
+
+  // ---------- Sound ----------
+  let soundOn = true, actx = null, music = null, opened = false, fadeTimer = null;
+  const MUSIC_VOL = 0.5;
+  const iconOn = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  const iconOff = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+  const soundBtn = $("#sound-btn");
+  const paintSound = () => { soundBtn.innerHTML = soundOn ? iconOn : iconOff; soundBtn.setAttribute("aria-pressed", String(soundOn)); soundBtn.setAttribute("aria-label", soundOn ? "Mute sound" : "Turn sound on"); };
+  paintSound();
+  if (INVITE.musicUrl) { music = new Audio(INVITE.musicUrl); music.loop = true; music.preload = "auto"; }
+  function startMusic(delay) {
+    if (!music || !soundOn) return;
+    clearInterval(fadeTimer); music.volume = 0;
+    music.play().then(() => setTimeout(() => {
+      fadeTimer = setInterval(() => { music.volume = Math.min(MUSIC_VOL, music.volume + 0.02); if (music.volume >= MUSIC_VOL) clearInterval(fadeTimer); }, 80);
+    }, delay || 0)).catch(() => {});
+  }
+  soundBtn.addEventListener("click", () => {
+    soundOn = !soundOn; paintSound();
+    if (music) { if (soundOn && opened) startMusic(0); else { clearInterval(fadeTimer); music.pause(); } }
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!music || !opened) return;
+    if (document.hidden) music.pause(); else if (soundOn) music.play().catch(() => {});
+  });
+  function chime() { // soft brass chime as the knot comes undone
+    if (!soundOn) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const t0 = actx.currentTime + 0.03;
+      [[659, .12, 0], [988, .07, .18], [1319, .05, .36]].forEach(([fq, g, dt]) => {
+        [[1, 1, 2.4], [2.76, .35, 1.4], [5.4, .15, .8]].forEach(([r, a, d]) => {
+          const o = actx.createOscillator(), gn = actx.createGain();
+          o.type = "sine"; o.frequency.value = fq * r;
+          gn.gain.setValueAtTime(0, t0 + dt); gn.gain.linearRampToValueAtTime(a * g, t0 + dt + 0.01); gn.gain.exponentialRampToValueAtTime(0.0001, t0 + dt + d);
+          o.connect(gn); gn.connect(actx.destination); o.start(t0 + dt); o.stop(t0 + dt + d + 0.05);
+        });
+      });
+    } catch (e) {}
+  }
+  function petals(n) {
+    if (reduced) return;
+    for (let i = 0; i < n; i++) {
+      const p = document.createElement("span");
+      p.className = "petal " + (i % 3 ? "mari" : "jas");
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.setProperty("--drift", (Math.random() * 160 - 80) + "px");
+      p.style.setProperty("--spin", (Math.random() * 720 - 360) + "deg");
+      p.style.animationDuration = 5 + Math.random() * 4 + "s";
+      p.style.animationDelay = Math.random() * 2 + "s";
+      document.body.appendChild(p);
+      p.addEventListener("animationend", () => p.remove());
+    }
+  }
+
+  // ---------- Intro: pull the thread ----------
+  const intro = $("#intro"), tassel = $("#tassel"), loader = $("#loader");
+  Promise.race([new Promise(r => setTimeout(r, 3500)), Promise.all([
+    new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = "assets/olai-desk.jpg"; }),
+    new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = "assets/olai-cover.jpg"; }),
+    new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = "assets/olai-leaf.jpg"; }),
+    document.fonts ? document.fonts.ready : Promise.resolve(),
+    new Promise(r => setTimeout(r, 900))
+  ])]).then(() => { loader.classList.add("done"); tassel.focus({ preventScroll: true }); });
+
+  function openOlai() {
+    if (opened) return; opened = true;
+    chime(); startMusic(1400);
+    tassel.classList.remove("dragging"); tassel.style.removeProperty("--pull");
+    intro.classList.add("open");
+    setTimeout(() => {
+      intro.classList.add("gone");
+      document.body.classList.remove("locked");
+      observeAll(); petals(26);
+    }, reduced ? 50 : 3300);
+    setTimeout(() => intro.remove(), reduced ? 1200 : 4400);
+  }
+  let dragY = null, moved = 0;
+  tassel.addEventListener("pointerdown", e => { dragY = e.clientY; moved = 0; tassel.classList.add("dragging"); tassel.setPointerCapture(e.pointerId); });
+  tassel.addEventListener("pointermove", e => {
+    if (dragY === null || opened) return;
+    moved = Math.max(0, e.clientY - dragY);
+    tassel.style.setProperty("--pull", Math.min(90, moved * 0.8) + "px");
+    if (moved > 70) openOlai();
+  });
+  const release = () => {
+    if (dragY === null) return;
+    tassel.classList.remove("dragging");
+    if (!opened) { tassel.style.setProperty("--pull", "0px"); if (moved < 8) openOlai(); } // a simple tap also opens
+    dragY = null;
+  };
+  tassel.addEventListener("pointerup", release);
+  tassel.addEventListener("pointercancel", release);
+  tassel.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openOlai(); } });
+
+  // ---------- RSVP ----------
+  const form = $("#rsvp-form"), guestsWrap = $("#guests-wrap");
+  form.addEventListener("change", () => { guestsWrap.hidden = form.attending.value === "no"; });
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const msg = $("#form-msg"), name = form.name.value.trim();
+    if (!name) { msg.textContent = "Please enter your name."; form.name.focus(); return; }
+    const yes = form.attending.value === "yes";
+    let text = `Vanakkam! RSVP for ${INVITE.partner1} & ${INVITE.partner2}'s engagement.\n\nName: ${name}\n`
+      + (yes ? `Attending: Yes, ${form.guests.value} guest(s)` : "Attending: Sorry, can't make it");
+    if (form.message.value.trim()) text += `\nWishes: ${form.message.value.trim()}`;
+    msg.textContent = "Opening WhatsApp…";
+    window.open(`https://wa.me/${INVITE.rsvpWhatsApp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  });
+})();
+</script>
+</body>
+</html>
